@@ -631,7 +631,7 @@ export class App {
     return { x: (x + o.x - o.w / 2 - pad - v.left) / W, y: (bottom - v.bottom) / H, w: (o.w + pad * 2) / W, h: Math.min(top - bottom, o.h + pad * 2) / H };
   }
 
-  /** The four passes described in BUILD_PLAN.md. */
+  /** The four passes. */
   private draw(camera: THREE.Camera, target: THREE.WebGLRenderTarget | null): void {
     const r = this.renderer;
     r.setRenderTarget(target);

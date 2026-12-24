@@ -6,7 +6,7 @@ in Claude Code with Claude Opus 5.6.
 **▶ Play it live: [souranyp-stack.github.io/escape-the-screen](https://souranyp-stack.github.io/escape-the-screen/)** · the same water on a
 booking page: [/resort/](https://souranyp-stack.github.io/escape-the-screen/resort/) · or [let it play by itself](https://souranyp-stack.github.io/escape-the-screen/?story)
 
-![The window on its desk, its corner open, water, roots and a fish outside it](docs/stage-07/settled-4k.webp)
+![The window on its desk: the lagoon pours out of its open corner and roots climb over the frame](docs/live.webp)
 
 The window holds a photoreal cove whose water is a real simulation. Press
 Release, or shake the window hard, and its lower-right corner bends open: the lagoon pours out, falls to the desk and
