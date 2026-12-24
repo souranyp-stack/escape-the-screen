@@ -1,0 +1,92 @@
+/* Colours come from the scene: pale limestone, the frame's ivory, the deep end of the lagoon. */
+:root { --wall: #c1c3b7; --stone: #cdcdc1; --ivory: #f4efe5; --ink: #12302f; --soft: #35504c; --sea: #0d5a5c; --sea-dark: #0a4547; --line: rgb(18 48 47 / .22); --margin: 24px; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { font-family: 'Instrument Sans Variable', system-ui, sans-serif; font-size: 17px; line-height: 1.5; color: var(--ink); background: var(--stone); -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; border-radius: 6px; }
+h1, h2 { font-stretch: 78%; font-weight: 600; letter-spacing: -.022em; text-wrap: balance; }
+
+.skip { position: fixed; z-index: 20; left: 12px; top: -80px; padding: 12px 18px; background: var(--ink); color: var(--ivory); border-radius: 10px; }
+.skip:focus { top: 12px; }
+
+.bar { position: fixed; z-index: 10; inset: 0 0 auto; height: 72px; padding: 0 var(--margin); display: flex; align-items: center; gap: 30px; transition: background-color .25s; }
+.bar.down { background: var(--wall); }
+.bar nav { display: flex; gap: 4px; margin-left: auto; }
+.bar nav a { padding: 11px 12px; text-decoration: none; font-weight: 500; font-size: 16px; }
+.bar nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mark { font-stretch: 78%; font-weight: 650; font-size: 25px; letter-spacing: -.02em; text-decoration: none; padding: 6px 0; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border: 0; border-radius: 12px; background: var(--sea); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color .15s; }
+.button:hover { background: var(--sea-dark); }
+.button.small { min-height: 44px; padding: 0 18px; font-size: 16px; }
+.button.quiet { background: var(--ivory); color: var(--ink); }
+.button.quiet:hover { background: #fff; }
+
+/* ---- stage: positions come from layout.ts, through these variables */
+#stage { position: relative; height: var(--stage, 190svh); overflow: clip; background: linear-gradient(var(--wall) calc(var(--foot, 65%) - 190px), #e2e2d5 calc(var(--foot, 65%) - 50px), var(--stone) calc(var(--foot, 65%) + 40px)); }
+/* The floor runs on into the page. */
+#stage::after { content: ''; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(transparent, var(--stone)); pointer-events: none; }
+#water { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; transition: opacity .35s; }
+.live #water { opacity: 1; }
+.poster img { position: absolute; left: var(--px); top: var(--py); width: var(--pw); height: var(--ph); display: block; }
+#open { position: absolute; left: 0; top: 0; transform-origin: 0 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 999px; visibility: hidden; }
+.live #open { visibility: visible; }
+.intro { position: absolute; left: var(--margin); top: 72px; width: var(--intro); height: calc(var(--hero) - 72px); display: flex; flex-direction: column; justify-content: center; gap: 22px; padding-bottom: 5svh; pointer-events: none; }
+.intro > * { pointer-events: auto; }
+h1 { font-size: clamp(44px, calc(var(--intro) * .188), 108px); line-height: .95; }
+.intro p { font-size: clamp(17px, 1.35vw, 21px); max-width: 30em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+
+#stay { position: absolute; left: 0; top: calc(var(--hero) + 40px); scroll-margin-top: 96px; }
+.card { position: absolute; left: 0; top: calc(-1*(var(--hero) + 40px)); transform-origin: 0 0; display: grid; grid-template-rows: 50% 1fr; border-radius: 14px; overflow: hidden; background: var(--ivory); text-decoration: none; }
+.card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.live .card { background: none; }
+.live .card img { visibility: hidden; }
+.live .card:not(.here) { pointer-events: none; }
+.words { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px 20px; min-height: 0; }
+.words strong { font-stretch: 78%; font-weight: 650; font-size: 27px; letter-spacing: -.02em; line-height: 1.1; }
+.words .more { font-size: 15.5px; line-height: 1.38; color: var(--soft); }
+.words em { font-style: normal; font-weight: 600; font-size: 16px; margin-top: auto; color: var(--sea); }
+.card:hover em { text-decoration: underline; text-underline-offset: 3px; }
+#pause { position: absolute; right: var(--margin); top: calc(var(--form) - 4px); min-height: 44px; padding: 0 16px; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--ivory); border: 0; border-radius: 10px; cursor: pointer; }
+#pause[hidden] { display: none; }
+
+/* ---- booking: overlaps the end of the pool */
+#book { position: relative; z-index: 2; margin: calc(var(--form, 0px) + 60px - var(--stage, 0px)) var(--margin) 0; scroll-margin-top: 96px; }
+#stay-form { background: var(--ivory); border-radius: 18px; padding: 26px 30px 28px; box-shadow: 0 18px 40px -18px rgb(18 48 47 / .45); }
+#stay-form h2 { font-size: 34px; line-height: 1.1; margin-bottom: 16px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr .6fr 1.3fr auto; gap: 14px; align-items: end; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; min-width: 0; }
+input, select { width: 100%; min-width: 0; height: 50px; padding: 0 12px; font: inherit; font-size: 17px; font-weight: 450; color: var(--ink); background: #fff; border: 1px solid rgb(18 48 47 / .45); border-radius: 10px; appearance: none; -webkit-appearance: none; }
+select { padding-right: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2312302f' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 13px center; }
+[aria-invalid='true'] { border-color: #a3271b; box-shadow: 0 0 0 1px #a3271b; }
+#price { display: block; margin-top: 18px; min-height: 1.5em; font-size: 18px; }
+#price b { font-weight: 650; }
+#price.bad { color: #8f1f14; font-weight: 550; }
+
+#villas, #getting-here { padding: 96px var(--margin) 0; }
+#villas h2, #getting-here h2 { font-size: clamp(38px, 4.4vw, 60px); line-height: 1; margin-bottom: 26px; }
+.row { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; align-items: center; gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); }
+.row:last-child { border-bottom: 1px solid var(--line); }
+.row h3 { font-stretch: 78%; font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+#getting-here p { max-width: 34em; font-size: 20px; }
+footer { padding: 88px var(--margin) 44px; font-size: 15px; }
+
+@media (max-aspect-ratio: 21/20), (max-width: 760px) {
+  .bar { gap: 12px; height: 64px; } .bar nav { display: none; } .bar .button { margin-left: auto; }
+  .fields { grid-template-columns: 1fr 1fr; } .fields .button { grid-column: 1 / -1; }
+  .row { grid-template-columns: 1fr auto; gap: 4px 16px; } .row .button { grid-column: 2; grid-row: 1 / 4; } .row > * { grid-column: 1; }
+  #villas, #getting-here { padding-top: 72px; }
+}
+@media (max-aspect-ratio: 21/20) {
+  .intro { width: calc(100% - var(--margin)*2); top: 64px; height: calc(var(--winy) - 64px); gap: 14px; padding-bottom: 0; }
+  h1 { font-size: min(13.4vw, 7.2svh, 92px); } .intro p { font-size: clamp(16px, 2.4vw, 21px); line-height: 1.42; }
+  .actions { margin-top: 2px; } .actions .button { min-height: 46px; padding: 0 17px; font-size: 16px; }
+  .words { padding: 10px 11px 14px; } .words strong { font-size: 21px; } .words em { font-size: 13.5px; line-height: 1.25; }
+  #stay-form { padding: 22px 16px 24px; }
+  .fields { gap: 12px; } input, select { padding: 0 10px; font-size: 16px; }
+}
+@media (max-aspect-ratio: 21/20) and (max-width: 700px) { .words .more { display: none; } .card { border-radius: 10px; } }
+@media (max-width: 350px) { .fields { grid-template-columns: 1fr; } .actions .button { padding: 0 13px; font-size: 15px; } .words { padding: 8px 8px 10px; } .words em { font-size: 12.5px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #water, .bar, .button { transition: none; } }

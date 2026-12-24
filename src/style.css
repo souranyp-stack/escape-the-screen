@@ -1,0 +1,35 @@
+:root { color-scheme: dark; --slate: #15191a; --ivory: #f2eee4; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: var(--slate); overflow: hidden; overscroll-behavior: none; }
+body { font-family: 'Instrument Sans Variable', system-ui, sans-serif; color: var(--ivory); -webkit-tap-highlight-color: transparent; }
+#app { position: fixed; inset: 0; overflow: hidden; }
+#view { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; opacity: 0; transition: opacity .7s ease-out; }
+.ready #view { opacity: 1; }
+#controls { position: absolute; inset: 0; pointer-events: none; }
+
+.pin { position: absolute; left: 0; top: 0; transform-origin: 0 0; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; border-radius: 999px; touch-action: manipulation; will-change: transform; }
+.pin[id^='folder'] { border-radius: 8px; }
+.pin#move { border-radius: 26px; }
+.keys-only { pointer-events: none; }
+.pin#sound { touch-action: none; }
+/* The bars are drawn in the scene. The slider over them only takes the hand. */
+input.pin { appearance: none; -webkit-appearance: none; border-radius: 10px; touch-action: none; cursor: ew-resize; }
+input.pin::-webkit-slider-runnable-track { height: 100%; background: none; }
+input.pin::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 2px; height: 100%; background: none; }
+input.pin::-moz-range-track { background: none; }
+input.pin::-moz-range-thumb { width: 2px; height: 100%; border: 0; opacity: 0; }
+.pin[hidden] { display: none; }
+.pin:focus { outline: none; }
+.pin:focus-visible { outline: 2px solid #2c7f84; outline-offset: 1px; box-shadow: 0 0 0 5px rgb(242 238 228 / .75); }
+.show-hits .pin { box-shadow: inset 0 0 0 1px #ff3b6b; }
+
+/* While the story plays by itself, nothing but the scene is on screen. */
+.story, .story * { cursor: none !important; }
+.story .pin:focus-visible { outline: none; box-shadow: none; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.fallback { position: absolute; inset: 0; display: grid; place-content: center; gap: 24px; padding: 24px; justify-items: center; }
+.fallback img { width: min(100%, 960px); border-radius: 14px; display: block; }
+.fallback p { max-width: 46ch; line-height: 1.5; text-align: center; color: #cfcabd; }
+@media (prefers-reduced-motion: reduce) { #view { transition: none; } }

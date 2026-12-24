@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#c1c3b7" />
+    <meta name="description" content="Three villas around a private lagoon. Choose your nights and see the price straight away. A demo of a hero whose water delivers the booking options." />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/resort/poster-wide.webp" imagesrcset="/resort/poster-wide.webp 1x, /resort/poster-wide-2x.webp 2x" media="(min-aspect-ratio: 21/20)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/resort/poster-tall.webp" media="not all and (min-aspect-ratio: 21/20)" fetchpriority="high" />
+    <title>Tidehold: stay on the lagoon</title>
+  </head>
+  <body>
+    <a class="skip" href="#book">Skip to booking</a>
+    <header class="bar">
+      <a class="mark" href="#top">Tidehold</a>
+      <nav aria-label="Main"><a href="#villas">Villas</a><a href="#getting-here">Getting here</a></nav>
+      <a class="button small" href="#book">Book a stay</a>
+    </header>
+
+    <main id="top">
+      <!-- The stage: the hero and the section its water falls into. -->
+      <div id="stage">
+        <picture class="poster">
+          <source media="(min-aspect-ratio: 21/20)" srcset="/resort/poster-wide.webp 1x, /resort/poster-wide-2x.webp 2x" />
+          <img src="/resort/poster-tall.webp" alt="An ivory window hanging on a stone wall. Behind the glass is a lagoon with a leaning palm, limestone cliffs and clear turquoise water." />
+        </picture>
+        <canvas id="water" aria-hidden="true"></canvas>
+        <button id="open" type="button" aria-label="Open the window and let the water in"></button>
+
+        <div class="intro">
+          <h1>Come down to the water</h1>
+          <p>Three villas around one private lagoon. Choose your nights and see the price straight away.</p>
+          <div class="actions"><a class="button" href="#book">Book a stay</a><a class="button quiet" id="let-in" href="#stay">Let the water in</a></div>
+        </div>
+
+        <section id="stay" aria-label="Three ways to start">
+          <!-- Each card is a normal link. data-pick says what it fills in. -->
+          <a class="card" href="#book" data-pick="villa" data-picture="/resort/villas.webp"><img src="/resort/villas.webp" alt="" loading="lazy" /><span class="words"><strong>Villas</strong><span class="more">Three to choose from, each with steps into the lagoon.</span><em>From $420 a night</em></span></a>
+          <a class="card" href="#book" data-pick="dates" data-picture="/resort/dates.webp"><img src="/resort/dates.webp" alt="" loading="lazy" /><span class="words"><strong>Dates</strong><span class="more">Open all year. The sea is calmest from March to June.</span><em>Pick your nights</em></span></a>
+          <a class="card" href="#book" data-pick="offer" data-picture="/resort/offer.webp"><img src="/resort/offer.webp" alt="" loading="lazy" /><span class="words"><strong>Offers</strong><span class="more">Stay four nights or more and one of them is free.</span><em>Stay 4, pay 3</em></span></a>
+        </section>
+        <button id="pause" type="button" aria-pressed="false" hidden>Pause the water</button>
+      </div>
+
+      <section id="book" aria-labelledby="book-title">
+        <!-- Give this form an action to send visitors to your own booking engine. -->
+        <form id="stay-form" method="get" novalidate>
+          <h2 id="book-title">Book a stay</h2>
+          <div class="fields">
+            <label>Arrive<input type="date" name="from" required /></label>
+            <label>Leave<input type="date" name="to" required /></label>
+            <label>Guests<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+            <label>Villa<select name="villa"></select></label>
+            <button class="button" type="submit">Request these dates</button>
+          </div>
+          <output id="price" aria-live="polite">Choose your dates to see the price.</output>
+        </form>
+      </section>
+
+      <section id="villas" aria-labelledby="villas-title">
+        <h2 id="villas-title">The villas</h2>
+        <div class="rows"></div>
+      </section>
+
+      <section id="getting-here" aria-labelledby="here-title">
+        <h2 id="here-title">Getting here</h2>
+        <p>We meet you at the harbour and bring you across by boat. The crossing takes twenty minutes and is part of every booking.</p>
+      </section>
+    </main>
+    <footer><p>Tidehold is an invented resort, made to show this hero at work. Nothing here can be booked.</p></footer>
+    <script type="module" src="/src/resort/main.ts"></script>
+  </body>
+</html>
