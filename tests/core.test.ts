@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { FixedClock } from '../src/core/clock';
 import { computeLayout, FOLDER_H, FOLDER_W } from '../src/core/layout';
 import { EscapeMachine } from '../src/core/machine';
-import { chooseTier, QualityGovernor, TIERS } from '../src/core/quality';
+import { chooseTier, lightAssets, QualityGovernor, TIERS } from '../src/core/quality';
 import { seeded } from '../src/core/random';
 import { CAMERA_Z, GLASS_Z } from '../src/core/layout';
 import { computeTank, depthAt, FAR, GRAVITY, MAX_SPEED, WAVE_DEPTH, waterPush } from '../src/core/tank';
@@ -136,6 +136,11 @@ describe('state and quality', () => {
     expect(seen).toEqual(['high 0.84', 'high 0.7', 'medium 0.84', 'low 1']);
     for (let i = 0; i < 500; i++) g.sample(8, slow);
     expect(g.tier.name).toBe('low');
+  });
+  it('sends the lighter files to phones and to anyone saving data, and to nobody else', () => {
+    const env = { coarse: true, side: 390, saveData: false };
+    expect(lightAssets(env)).toBe(true); expect(lightAssets({ ...env, side: 820 })).toBe(false); expect(lightAssets({ ...env, coarse: false })).toBe(false); // phone, tablet, small window on a computer
+    expect(lightAssets({ coarse: false, side: 1080, saveData: true })).toBe(true); expect(lightAssets({ ...env, override: 'full' })).toBe(false); expect(lightAssets({ coarse: false, side: 1080, saveData: false, override: 'lite' })).toBe(true);
   });
   it('notices when every other frame is dropped, and leaves a steady 60 alone', () => {
     const a = new QualityGovernor(TIERS.high), b = new QualityGovernor(TIERS.high), slow = () => 20;

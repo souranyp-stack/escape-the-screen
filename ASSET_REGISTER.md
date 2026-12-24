@@ -17,7 +17,7 @@ Stage 06 added sounds made with ElevenLabs through Fil, approved first. Stage 07
 | Instrument Sans Variable | npm `@fontsource-variable/instrument-sans` | SIL OFL 1.1 | none, served locally |
 | Tone curve | formula published by Khronos (PBR Neutral) | open specification | re-implemented to match three.js |
 
-## Lighter copies for `/resort/`
+## Lighter copies, for `/resort/` and for phones
 `public/lite/` holds the same models and maps as above, reduced by `scripts/assets/lite.mjs` (5.0 MB). `public/resort/` holds
 crops and stills of our own renders (`scripts/resort.mjs poster`). Nothing new was downloaded or generated; the sources and
 licences are those listed here.

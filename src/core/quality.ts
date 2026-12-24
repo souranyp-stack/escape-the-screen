@@ -33,6 +33,15 @@ export function chooseTier(env: { coarse: boolean; cores: number; override?: str
   return env.coarse ? TIERS.medium : TIERS.high;
 }
 
+/**
+ * Whether the lighter copies of the scans and pictures will do (a fifth of the download): on a phone, whose screen cannot show more,
+ * and for anyone saving data. `side` is the shorter side of the screen in CSS px, so turning the phone changes nothing. Tablets get it all.
+ */
+export function lightAssets(env: { coarse: boolean; side: number; saveData: boolean; override?: string | null }): boolean {
+  if (env.override === 'full' || env.override === 'lite') return env.override === 'lite';
+  return env.saveData || (env.coarse && env.side < 600);
+}
+
 /** From best to lightest. A slightly softer picture is far less noticeable than fewer leaves, so that goes first. */
 const LADDER: [TierName, number][] = [['high', 1], ['high', 0.84], ['high', 0.7], ['medium', 0.84], ['low', 1]];
 

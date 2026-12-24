@@ -107,6 +107,10 @@ times of each beat are in `TEMPER` at the top. The spring, the water and the cor
 already open it only stirs. It never happens with reduced motion or during the story. A page cannot move the visitor's own pointer, so the
 window goes to the pointer instead. The knock's low note is made in `src/audio/sounds.ts`; the rest are the existing sounds.
 
+## Download size
+Phones, and anyone with data saving on, get the lighter copies in `public/lite/`: 5.5 MB in all, against 23 MB for computers and
+tablets. At phone size the picture looks the same. The rule is `lightAssets` in `src/core/quality.ts`; `?assets=lite|full` overrides it.
+
 ## URL options
 `?story` (plays release to reset by itself, no pointer shown), `?story=loop` (over and over),
 `?story=20` (the 20 second shot),
